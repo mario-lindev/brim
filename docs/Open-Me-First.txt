@@ -1,0 +1,26 @@
+Brim: your notch, put to work
+
+INSTALL
+1. Drag Brim into the Applications folder.
+2. Open Applications, right-click Brim, choose Open, then Open again.
+   (Brim isn't from the App Store, so macOS asks this once.
+   If it still refuses: System Settings > Privacy & Security, scroll down, click "Open Anyway".)
+3. Move your pointer to the notch at the top of the screen. That's Brim.
+   The capsule icon in the menu bar has Settings and Quit.
+
+Needs macOS 14 (Sonoma) or newer. Works on Macs without a notch too (top centre of the screen).
+
+FACE UNLOCK
+- Settings > Face unlock > Set Up Face Unlock. Touch ID or your password confirms it's you,
+  then look at the camera and turn your head a little.
+- Now the Vault (lock tab) opens when it sees you blink.
+
+UNLOCK THE WHOLE MAC WITH YOUR FACE
+- After face unlock is set up: Settings > Unlock this Mac. Type your login password
+  (Brim checks it is right, then keeps it in your Keychain) and allow Accessibility when asked.
+- Lock the Mac. Wait a few seconds, touch any key or the trackpad, look at the camera, blink.
+- After a restart, type your password once as usual.
+
+Honest note: a normal camera is easier to fool than real Face ID. Brim needs a blink so a photo
+won't work, but a twin or a good video might. Turn it off in Settings any time; that also
+forgets the saved password.
