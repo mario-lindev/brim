@@ -1,5 +1,9 @@
 # Brim
 
+[Download Brim for macOS (.dmg)](https://brim-download.vercel.app/Brim.dmg) · [Visit the Brim website](https://brim-download.vercel.app/)
+
+Requires macOS 14 or later on Apple silicon or Intel. Brim is ad hoc signed; on first launch, right-click the app in Applications and choose Open.
+
 A notch utility for MacBooks. Hover the notch and it opens into an island with:
 
 - **Home**: now playing from Music or Spotify (artwork, scrubber, controls) and your next calendar events
