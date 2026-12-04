@@ -1,4 +1,4 @@
-// Draws Brim's app icon: a dark squircle with the island glowing amber at the top.
+// Draws Brim's blue macOS app icon and notch motif.
 import AppKit
 let out = CommandLine.arguments[1]
 try? FileManager.default.createDirectory(atPath: out, withIntermediateDirectories: true)
@@ -14,20 +14,20 @@ func draw(_ px: Int) -> Data {
     NSGraphicsContext.current?.saveGraphicsState()
     let shadow = NSShadow(); shadow.shadowColor = NSColor.black.withAlphaComponent(0.35)
     shadow.shadowBlurRadius = s * 0.025; shadow.shadowOffset = NSSize(width: 0, height: -s * 0.012); shadow.set()
-    NSGradient(colors: [NSColor(white: 0.16, alpha: 1), NSColor(white: 0.04, alpha: 1)])!.draw(in: squircle, angle: -90)
+    NSGradient(colors: [NSColor(red: 0.06, green: 0.34, blue: 0.84, alpha: 1), NSColor(red: 0.28, green: 0.71, blue: 1.0, alpha: 1)])!.draw(in: squircle, angle: -90)
     NSGraphicsContext.current?.restoreGraphicsState()
     squircle.addClip()
     // Glow under the island.
-    let glow = NSGradient(colors: [NSColor(red: 1, green: 0.71, blue: 0.29, alpha: 0.45), NSColor(red: 1, green: 0.71, blue: 0.29, alpha: 0)])!
+    let glow = NSGradient(colors: [NSColor(red: 0.62, green: 0.86, blue: 1, alpha: 0.35), NSColor(red: 0.62, green: 0.86, blue: 1, alpha: 0)])!
     glow.draw(fromCenter: NSPoint(x: s / 2, y: body.maxY - body.height * 0.22), radius: 0,
               toCenter: NSPoint(x: s / 2, y: body.maxY - body.height * 0.22), radius: body.width * 0.5, options: [])
     // The island: flat top on the edge, rounded bottom.
     let w = body.width * 0.56, h = body.height * 0.2
     let island = NSRect(x: s / 2 - w / 2, y: body.maxY - h, width: w, height: h + h)
-    NSColor(red: 1, green: 0.71, blue: 0.29, alpha: 1).setFill()
+    NSColor(red: 0.025, green: 0.065, blue: 0.14, alpha: 1).setFill()
     NSBezierPath(roundedRect: island, xRadius: h * 0.8, yRadius: h * 0.8).fill()
     // Two small activity marks inside the island.
-    NSColor(white: 0.05, alpha: 1).setFill()
+    NSColor(white: 1, alpha: 0.92).setFill()
     let dot = h * 0.42
     NSBezierPath(roundedRect: NSRect(x: island.minX + h * 0.45, y: body.maxY - h * 0.72, width: dot, height: dot), xRadius: dot * 0.3, yRadius: dot * 0.3).fill()
     for i in 0..<3 {
