@@ -6,6 +6,7 @@ struct SettingsView: View {
     @EnvironmentObject var shelf: ShelfModel
     @EnvironmentObject var vault: VaultModel
 
+    @AppStorage(Prefs.accentColor) private var accentColor = "amber"
     @AppStorage(Prefs.hoverExpand) private var hoverExpand = true
     @AppStorage(Prefs.hoverDelay) private var hoverDelay = 0.12
     @AppStorage(Prefs.haptics) private var haptics = true
@@ -37,6 +38,32 @@ struct SettingsView: View {
                     }
                 }
                 .padding(.vertical, 4)
+            }
+
+            Section("Appearance") {
+                Picker("Accent color", selection: $accentColor) {
+                    ForEach(Theme.accentOptions, id: \.id) { option in
+                        Text(option.name).tag(option.id)
+                    }
+                }
+                HStack(spacing: 8) {
+                    ForEach(Theme.accentOptions, id: \.id) { option in
+                        Button { accentColor = option.id } label: {
+                            Circle().fill(option.color).frame(width: 22, height: 22)
+                                .overlay {
+                                    if accentColor == option.id {
+                                        Image(systemName: "checkmark")
+                                            .font(.system(size: 11, weight: .bold))
+                                            .foregroundStyle(.black)
+                                    }
+                                }
+                        }
+                        .buttonStyle(.plain)
+                        .help(option.name)
+                        .accessibilityLabel(option.name)
+                        .accessibilityAddTraits(accentColor == option.id ? .isSelected : [])
+                    }
+                }
             }
 
             Section("Island") {
@@ -105,6 +132,7 @@ struct SettingsView: View {
                     }
             }
         }
+        .tint(Theme.accent(for: accentColor))
         .formStyle(.grouped)
         .frame(width: 520, height: 600)
     }

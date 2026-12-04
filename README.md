@@ -12,7 +12,7 @@ A notch utility for MacBooks. Hover the notch and it opens into an island with:
   than real Face ID, so Touch ID and the password always work too.
 
 Beside the notch it shows the playing track, a running timer, and charging changes.
-Settings (menu bar icon or the gear) cover hover behaviour, haptics, launch at login and each feature.
+Settings (menu bar icon or the gear) cover accent colors, hover behaviour, haptics, launch at login and each feature. Choose from eight accent colors in Appearance.
 
 ## Build
 

@@ -10,6 +10,7 @@ struct IslandView: View {
     @EnvironmentObject var media: MediaModel
     @EnvironmentObject var timer: TimerModel
     @EnvironmentObject var shelf: ShelfModel
+    @AppStorage(Prefs.accentColor) private var accentColor = "amber"
     @AppStorage(Prefs.showMedia) private var showMedia = true
     @AppStorage(Prefs.showTimer) private var showTimer = true
     @AppStorage(Prefs.hoverExpand) private var hoverExpand = true
@@ -58,6 +59,7 @@ struct IslandView: View {
         .animation(Theme.spring, value: island.notch)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .foregroundStyle(.white)
+        .tint(Theme.accent(for: accentColor))
         .environment(\.colorScheme, .dark)
     }
 }
