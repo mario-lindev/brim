@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -49,6 +50,11 @@ struct IslandView: View {
         }
         .frame(width: size.width, height: size.height)
         .contentShape(IslandShape(top: ears, bottom: Metrics.bottomRadius(expanded)))
+        .contextMenu {
+            if expanded {
+                Button("Quit Brim") { NSApp.terminate(nil) }
+            }
+        }
         .onTapGesture {
             guard !island.expanded, !hoverExpand else { return }
             withAnimation(Theme.spring) { island.expanded = true }
