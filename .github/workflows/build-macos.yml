@@ -18,7 +18,10 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Install DMG layout tool
-        run: python3 -m pip install 'dmgbuild==1.6.5'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/brim-dmg-env"
+          "$RUNNER_TEMP/brim-dmg-env/bin/pip" install 'dmgbuild==1.6.5'
+          echo "$RUNNER_TEMP/brim-dmg-env/bin" >> "$GITHUB_PATH"
       - name: Build installer
         run: ./make_dmg.sh
       - name: Verify installer and app
