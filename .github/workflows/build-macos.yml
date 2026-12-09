@@ -17,6 +17,8 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install DMG layout tool
+        run: python3 -m pip install 'dmgbuild==1.6.5'
       - name: Build installer
         run: ./make_dmg.sh
       - name: Verify installer and app

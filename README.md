@@ -22,6 +22,8 @@ Settings (menu bar icon or the gear) cover accent colors, hover behaviour, hapti
 
 ```
 ./build.sh              # builds and ad-hoc signs build/Brim.app
+python3 -m pip install dmgbuild==1.6.5  # required for the styled installer
+./make_dmg.sh           # builds build/Brim.dmg
 .build/release/Brim --snapshot snapshots   # renders sample screens to PNG
 build/Brim.app/Contents/MacOS/Brim --open vault --capture out.png   # capture a live tab
 .build/release/Brim --selftest            # blink, match-limit and template-storage checks
